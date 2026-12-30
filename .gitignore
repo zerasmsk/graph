@@ -11,7 +11,7 @@ __pycache__/
 *.egg-info/
 
 # Local datasets and generated experiment artifacts
-data/
+/data/
 outputs/
 checkpoints/
 *.pt
