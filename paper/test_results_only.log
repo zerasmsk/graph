@@ -1,0 +1,158 @@
+[EASRCA TEST RESULTS ONLY]
+source=outputs/easrca_qwen25_7b_re2_v2/summary_report.json
+locked_split_seed=2026
+run_seeds=[42, 1337, 2026]
+note=This file contains held-out test metrics only; no train/dev epoch metrics.
+
+[INTERNAL HELD-OUT TEST]
+dataset=Online Boutique + Sock Shop
+num_cases=30
+num_evaluated_views=90
+
+[seed=42]
+top1_sufficient=0.900000
+top3_sufficient=0.900000
+mrr_sufficient=0.921825
+top1_all=0.855556
+mrr_all=0.897884
+joint_risk_at_80_cov=0.250000
+aurc_joint=0.096620
+fixed_tau_coverage=0.900000
+fixed_tau_joint_risk=0.333333
+false_sufficiency_rate_at_tau=0.700000
+sufficiency_auroc=1.000000
+sufficiency_brier=0.000000
+sufficiency_ece=0.000003
+
+[seed=1337]
+top1_sufficient=0.900000
+top3_sufficient=0.950000
+mrr_sufficient=0.926667
+top1_all=0.666667
+mrr_all=0.814074
+joint_risk_at_80_cov=0.250000
+aurc_joint=0.114753
+fixed_tau_coverage=0.766667
+fixed_tau_joint_risk=0.217391
+false_sufficiency_rate_at_tau=0.300000
+sufficiency_auroc=0.983889
+sufficiency_brier=0.051133
+sufficiency_ece=0.063168
+
+[seed=2026]
+top1_sufficient=0.800000
+top3_sufficient=0.900000
+mrr_sufficient=0.872222
+top1_all=0.733333
+mrr_all=0.846296
+joint_risk_at_80_cov=0.333333
+aurc_joint=0.136160
+fixed_tau_coverage=0.811111
+fixed_tau_joint_risk=0.342466
+false_sufficiency_rate_at_tau=0.466667
+sufficiency_auroc=1.000000
+sufficiency_brier=0.000000
+sufficiency_ece=0.000000
+
+[aggregated_internal_heldout_test_mean_std]
+top1_sufficient=0.866667 +/- 0.047140
+top3_sufficient=0.916667 +/- 0.023570
+mrr_sufficient=0.906905 +/- 0.024604
+joint_risk_at_80_cov=0.277778 +/- 0.039284
+aurc_joint=0.115844 +/- 0.016160
+fixed_tau_coverage=0.825926 +/- 0.055432
+fixed_tau_joint_risk=0.297730 +/- 0.056930
+false_sufficiency_rate_at_tau=0.488889 +/- 0.164054
+sufficiency_auroc=0.994630 +/- 0.007595
+sufficiency_ece=0.021057 +/- 0.029777
+
+[EXTERNAL OOD HELD-OUT TEST]
+dataset=Train Ticket
+num_cases=90
+num_evaluated_views=270
+
+[seed=42]
+top1_sufficient=0.466667
+top3_sufficient=0.711111
+mrr_sufficient=0.612288
+top1_all=0.459259
+mrr_all=0.636216
+joint_risk_at_80_cov=0.611111
+aurc_joint=0.623651
+fixed_tau_coverage=0.759259
+fixed_tau_joint_risk=0.595122
+false_sufficiency_rate_at_tau=0.355556
+sufficiency_auroc=0.986111
+sufficiency_brier=0.557695
+sufficiency_ece=0.577064
+
+[seed=1337]
+top1_sufficient=0.550000
+top3_sufficient=0.727778
+mrr_sufficient=0.669087
+top1_all=0.366667
+mrr_all=0.483466
+joint_risk_at_80_cov=0.541667
+aurc_joint=0.338532
+fixed_tau_coverage=0.659259
+fixed_tau_joint_risk=0.443820
+false_sufficiency_rate_at_tau=0.044444
+sufficiency_auroc=0.999938
+sufficiency_brier=0.013934
+sufficiency_ece=0.046181
+
+[seed=2026]
+top1_sufficient=0.377778
+top3_sufficient=0.661111
+mrr_sufficient=0.548314
+top1_all=0.255556
+mrr_all=0.457329
+joint_risk_at_80_cov=0.708333
+aurc_joint=0.736261
+fixed_tau_coverage=0.662963
+fixed_tau_joint_risk=0.670391
+false_sufficiency_rate_at_tau=0.400000
+sufficiency_auroc=0.999259
+sufficiency_brier=0.626088
+sufficiency_ece=0.633173
+
+[aggregated_external_ood_test_mean_std]
+top1_sufficient=0.464815 +/- 0.070322
+top3_sufficient=0.700000 +/- 0.028328
+mrr_sufficient=0.609896 +/- 0.049334
+joint_risk_at_80_cov=0.620370 +/- 0.068356
+aurc_joint=0.566148 +/- 0.167386
+fixed_tau_coverage=0.693827 +/- 0.046292
+fixed_tau_joint_risk=0.569778 +/- 0.094217
+false_sufficiency_rate_at_tau=0.266667 +/- 0.158179
+sufficiency_auroc=0.995103 +/- 0.006364
+sufficiency_ece=0.418806 +/- 0.264480
+
+[BARO BASELINE - INTERNAL HELD-OUT TEST]
+top1_sufficient=0.566667
+top3_sufficient=0.900000
+mrr_sufficient=0.754722
+joint_risk_at_80_cov=0.569444
+aurc_joint=0.512992
+fixed_tau_coverage=0.955556
+fixed_tau_joint_risk=0.616279
+sufficiency_auroc=0.790278
+
+[BARO BASELINE - EXTERNAL OOD HELD-OUT TEST]
+top1_sufficient=0.216667
+top3_sufficient=0.700000
+mrr_sufficient=0.469617
+joint_risk_at_80_cov=0.861111
+aurc_joint=0.821792
+fixed_tau_coverage=0.503704
+fixed_tau_joint_risk=0.845588
+sufficiency_auroc=0.749228
+
+[CASE LEVEL ORIGINAL VIEW CHECK]
+internal_num_cases=30
+internal_top1=0.866667
+internal_joint_risk_at_80_cov=0.027778
+external_num_cases=90
+external_top1=0.485185
+external_joint_risk_at_80_cov=0.444444
+
