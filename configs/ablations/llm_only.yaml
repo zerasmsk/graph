@@ -1,0 +1,7 @@
+base_config: "../default.yaml"
+experiment_name: "ablation_llm_only"
+output_dir: "outputs/ablation_llm_only_v2"
+data:
+  run_cv: true
+llm:
+  mode: "llm_only"

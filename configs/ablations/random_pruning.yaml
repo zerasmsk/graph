@@ -1,0 +1,7 @@
+base_config: "../default.yaml"
+experiment_name: "ablation_random_pruning"
+output_dir: "outputs/ablation_random_pruning_v2"
+data:
+  run_cv: true
+views:
+  strategy: "random_pruning"

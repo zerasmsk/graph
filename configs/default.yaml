@@ -1,0 +1,92 @@
+experiment_name: "easrca_qwen25_7b_re2"
+output_dir: "outputs/easrca_qwen25_7b_re2_v2"
+split_seed: 2026                # Locks Internal Held-Out Test, Calibration & 5-Fold CV partitions
+run_seeds: [42, 1337, 2026]     # 3 independent training/initialization seeds
+
+data:
+  data_root: "data/rcaeval_re2"
+  source_systems: ["re2-ob", "re2-ss"]
+  external_test_systems: ["re2-tt"]
+  cv_pool_cases: 120            # 40 groups -> 5-Fold Group-Stratified CV (96 Train / 24 Val per fold)
+  calibration_cases: 30         # 10 groups -> Locked source calibration split
+  internal_test_cases: 30       # 10 groups -> Locked Internal Held-Out Test split (OB + SS)
+  cv_folds: 5
+  run_cv: true
+  pre_window_sec: 300
+  post_window_sec: 300
+  top_k_log_templates: 8
+  pilot_annotation_cases: 30
+  sufficiency_label_source: "silver_rule"
+  sufficiency_annotations_path: ""
+
+graph:
+  rgcn_hidden_dim: 256
+  rgcn_num_layers: 2
+  rgcn_num_bases: 6
+  rgcn_dropout: 0.25
+  text_encoder_name: "BAAI/bge-small-en-v1.5"
+  text_embedding_dim: 384
+
+llm:
+  mode: "graph_llm"          # Options: "graph_llm", "llm_only", "graph_only"
+  backbone_name: "Qwen/Qwen2.5-7B-Instruct"
+  # Keep QLoRA within the project scope, but reduce its capacity after the
+  # previous train=1.0 / dev-degradation signal on the small source pool.
+  use_qlora: true
+  load_in_4bit: true
+  bf16: true
+  lora_r: 4
+  lora_alpha: 8
+  lora_dropout: 0.10
+  lora_target_modules: ["q_proj", "v_proj"]
+  max_service_summary_chars: 320
+
+views:
+  strategy: "matched"        # Options: "matched", "random_pruning", "none"
+  metric_drop_fraction: 0.35
+  log_drop_fraction: 0.40
+  trace_drop_fraction: 0.40
+  train_random_pruning_probability: 0.20
+
+training:
+  epochs: 8
+  batch_size: 2
+  grad_accum_steps: 4
+  lr_graph_and_heads: 1.0e-4
+  lr_lora: 5.0e-5
+  weight_decay: 0.05
+  max_grad_norm: 1.0
+  patience: 2
+  save_checkpoints: false
+  early_stopping_min_delta: 1.0e-3
+  lambda_rca: 1.0
+  lambda_suff: 1.0
+  lambda_cons: 0.5
+  lambda_sens: 0.75
+  paired_consistency_margin: 0.05
+  sensitivity_margin: 0.35
+  entropy_floor: 0.5
+  entropy_weight: 0.15
+
+evaluation:
+  target_coverage: 0.80
+  bootstrap_samples: 1000
+  confidence_level: 0.95
+  cv_calibration_fraction: 0.20
+  cv_dev_fraction: 0.10
+  missingness_test_sweeps:
+    - name: "complete_visible"
+      mechanism: "none"
+      severity: 0.0
+    - name: "trace_sampling_10pct"
+      mechanism: "trace_tail_sampling"
+      severity: 0.90
+    - name: "metric_channel_drop_40pct"
+      mechanism: "metric_channel_drop"
+      severity: 0.40
+    - name: "service_blackout_30pct"
+      mechanism: "service_blackout"
+      severity: 0.30
+    - name: "temporal_gap_50pct"
+      mechanism: "temporal_gap"
+      severity: 0.50

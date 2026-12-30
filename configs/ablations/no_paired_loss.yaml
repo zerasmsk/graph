@@ -1,0 +1,8 @@
+base_config: "../default.yaml"
+experiment_name: "ablation_no_paired_loss"
+output_dir: "outputs/ablation_no_paired_loss_v2"
+data:
+  run_cv: true
+training:
+  lambda_cons: 0.0
+  lambda_sens: 0.0

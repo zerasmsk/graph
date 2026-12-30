@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "easrca"
+version = "0.1.0"
+description = "Evidence-Aware Selective Root Cause Analysis for Microservices with a Graph-LLM Architecture"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Zehra Şimşek", email = "zehrasimsek@topkapi.edu.tr" },
+    { name = "Hilal Öztemel", email = "hoztemel@ticaret.edu.tr" },
+    { name = "Kazım Yıldız", email = "kazim.yildiz@marmara.edu.tr" },
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "PyYAML>=6.0",
+    "pandas>=2.1.0",
+    "pyarrow>=14.0.0",
+    "torch>=2.5.0",
+    "transformers>=4.46.0",
+    "peft>=0.13.0",
+    "accelerate>=1.0.0",
+    "bitsandbytes>=0.44.0",
+    "huggingface_hub>=0.26.0",
+    "scikit-learn>=1.4.0",
+    "drain3>=0.9.11",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+]
+pyg = [
+    "torch-geometric>=2.6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

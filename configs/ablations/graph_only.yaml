@@ -1,0 +1,7 @@
+base_config: "../default.yaml"
+experiment_name: "ablation_graph_only"
+output_dir: "outputs/ablation_graph_only_v2"
+data:
+  run_cv: true
+llm:
+  mode: "graph_only"

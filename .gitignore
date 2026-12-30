@@ -1,0 +1,38 @@
+# Local environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Local datasets and generated experiment artifacts
+data/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+
+# Local documents and reports
+*.pdf
+
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.secret
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
