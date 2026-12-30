@@ -1,7 +1,7 @@
 # EASRCA Main Experiment: Test Results and Figures
 
-Source: `outputs/easrca_qwen25_7b_re2_v2/summary_report.json`  
-Locked split seed: `2026`  
+Source: `outputs/easrca_qwen25_7b_re2_v2/summary_report.json`
+Locked split seed: `2026`
 Independent run seeds: `42`, `1337`, `2026`
 
 ## Dataset protocol
@@ -68,4 +68,3 @@ python scripts/generate_result_figures.py
 ```
 
 The script reads the completed summary and training log; it does not retrain the model.
-
