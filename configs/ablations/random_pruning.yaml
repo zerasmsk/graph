@@ -2,6 +2,7 @@ base_config: "../default.yaml"
 experiment_name: "ablation_random_pruning"
 output_dir: "outputs/ablation_random_pruning_v2"
 data:
-  run_cv: true
+  # The main model already reports 5-fold CV; ablations reuse the locked tests.
+  run_cv: false
 views:
   strategy: "random_pruning"
